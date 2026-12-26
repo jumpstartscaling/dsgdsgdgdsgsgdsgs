@@ -59,5 +59,40 @@
     }
   ],
   "boundaries": [],
-  "lineage": []
+  "lineage": [],
+  "source_review": {
+    "repository_id": 1220189812,
+    "repository": "jumpstartscaling/dsgdsgdgdsgsgdsgs",
+    "revision": "dd144ac36b7b2d2bc4a6d91284e813d0bd7a2f30",
+    "tree": "065f54209b936b098c1b1778c4a902d43311e4fe",
+    "source": "https://github.com/jumpstartscaling/dsgdsgdgdsgsgdsgs/tree/dd144ac36b7b2d2bc4a6d91284e813d0bd7a2f30",
+    "tracked_paths": 1,
+    "operations": [],
+    "skills": [
+      "Repository identification",
+      "Git tree reconciliation",
+      "Dossier verification"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Python 3"
+    ],
+    "commands": [
+      {
+        "purpose": "Confirm the reviewed tree",
+        "command": "git rev-parse dd144ac36b7b2d2bc4a6d91284e813d0bd7a2f30^{tree}"
+      },
+      {
+        "purpose": "Count tracked entries",
+        "command": "git ls-tree -r -z --name-only dd144ac36b7b2d2bc4a6d91284e813d0bd7a2f30 | python3 -c \"import sys; print(sys.stdin.buffer.read().count(bytes([0])))\""
+      },
+      {
+        "purpose": "Check the dossier JSON",
+        "command": "python3 -m json.tool docs/dossier/atlas.json >/dev/null && python3 -m json.tool docs/dossier/coverage.json >/dev/null"
+      }
+    ],
+    "usage": "inventory only",
+    "deployment_verified": false
+  }
 }
